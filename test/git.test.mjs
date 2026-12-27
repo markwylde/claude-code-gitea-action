@@ -51,6 +51,10 @@ test("fetch, verify head and publish only allowed paths to a new branch", (t) =>
   writeFileSync("answer.txt", "42");
   assert.equal(push(), true);
   assert.equal(
+    git("log", "-1", "--format=%an <%ae>"),
+    "Test <test@example.com>",
+  );
+  assert.equal(
     git("--git-dir=../remote.git", "ls-tree", "--name-only", "patch"),
     "answer.txt",
   );

@@ -2,16 +2,28 @@
 
 Mention `@claude` in a Gitea issue or pull request to ask a question, review a diff or request a change. The action posts a progress comment and updates it with Claude’s answer and a link to the run.
 
-This is the v2 development branch. The Gitea integration uses Node.js built-ins and Git. [Anthropic’s base action](https://github.com/anthropics/claude-code-base-action) installs and runs Claude Code. Its revision is pinned in [action.yml](action.yml).
+The v2 Gitea integration uses Node.js built-ins and Git. [Anthropic’s base action](https://github.com/anthropics/claude-code-base-action) installs and runs Claude Code. Its revision is pinned in [action.yml](action.yml).
 
 ## Try it
 
 1. Use a Linux runner with Bash, Git, Node.js 22 or newer and access to GitHub, npm and your Claude provider. Use a fresh checkout in a dedicated job.
 2. Add `CLAUDE_CODE_OAUTH_TOKEN` to your repository’s Actions secrets. Alternatively, pass `anthropic_api_key` from an Actions secret.
-3. Copy [the example](examples/gitea-claude.yml) to `.gitea/workflows/claude.yml`. Replace the revision placeholder and set `trusted_users` to your Gitea login. For a local trial, copy `action.yml` and `src/` into a trusted repository’s `v2/` directory and use `uses: ./v2`. Keep that copy identical on every tested branch.
+3. Copy [the example](examples/gitea-claude.yml) to `.gitea/workflows/claude.yml`. Set `trusted_users` to your Gitea login. For a local trial, copy `action.yml` and `src/` into a trusted repository’s `v2/` directory and use `uses: ./v2`. Keep that copy identical on every tested branch.
 4. Open an issue and ask `@claude what does this project do?` The example starts in review mode. To publish edits, set `write_changes: "true"` and request a specific change.
 
 Issue changes go to a new branch such as `claude/issue-42-1234`. PR changes go to the existing head branch. The action does not open or merge PRs. No changes means no push. Reviews appear as one discussion comment. The prompt includes the current request, issue or PR title and body, and up to 60,000 characters of PR diff.
+
+## Post as a dedicated Gitea user
+
+By default, comments appear under the runner account, usually `gitea-actions`. To post as `claude`, give that account access to the repository and store its personal access token as the Actions secret `CLAUDES_GITEA_KEY`. Grant only the repository and issue access needed to read the PR, post comments and push any requested edits. Add these entries under the action’s `with` block.
+
+```yaml
+gitea_token: ${{ secrets.CLAUDES_GITEA_KEY }}
+claude_git_name: Claude
+claude_git_email: claude@example.org
+```
+
+Use the account’s registered email. The token controls who posts comments and pushes changes. The name and email set Git commit attribution. If the secret is missing or empty, the action uses the runner token. Keep `trusted_users` limited to the humans who should be able to request work. Exclude the service account to prevent it from triggering itself.
 
 ## Trust and access
 

@@ -2,7 +2,7 @@ name: Claude Code for Gitea
 description: Answer issues, review pull requests and publish changes on Gitea.
 inputs:
   gitea_token:
-    description: Repository token, defaults to the runner token
+    description: Gitea token for comments and Git pushes. Defaults to the runner token.
   trusted_users:
     description: Comma-separated exclusive allowlist instead of permission lookup
   claude_code_oauth_token:

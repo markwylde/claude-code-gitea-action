@@ -19,8 +19,7 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
-      # Replace V2_COMMIT_SHA with a published v2 commit before use.
-      - uses: https://github.com/markwylde/claude-code-gitea-action@V2_COMMIT_SHA
+      - uses: https://github.com/markwylde/claude-code-gitea-action@v2.0.0
         with:
           trusted_users: "replace-with-your-gitea-login"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
